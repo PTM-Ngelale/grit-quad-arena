@@ -1,3 +1,4 @@
+import { waiverUrl } from "@/lib/waiver";
 import {
   STATES,
   type ConversationResult,
@@ -12,23 +13,27 @@ export class AgeCategoryState implements ConversationState {
     session: Record<string, unknown>;
   }): Promise<ConversationResult> {
     const text = input.message.toLowerCase().trim();
-    if (["1", "adult"].includes(text)) {
-      return {
-        nextState: STATES.WAIVER,
-        sessionData: { ...input.session, ageCategory: "adult" },
-        reply: "Please accept the waiver.\n\n1️⃣ Accept\n2️⃣ Cancel",
-        buttons: [
-          { label: "Accept", value: "1" },
-          { label: "Cancel", value: "2" },
-        ],
-      };
-    }
+    const ageCategory = ["1", "adult"].includes(text)
+      ? "adult"
+      : ["2", "minor"].includes(text)
+        ? "minor"
+        : null;
 
-    if (["2", "minor"].includes(text)) {
+    if (ageCategory) {
+      const minorLine =
+        ageCategory === "minor"
+          ? " A parent or guardian signs for anyone under 18."
+          : "";
       return {
-        nextState: STATES.ENTER_MINOR_DETAILS,
-        sessionData: { ...input.session, ageCategory: "minor" },
-        reply: "Please provide the participant name.",
+        nextState: STATES.SHUTTLE,
+        sessionData: { ...input.session, ageCategory },
+        reply:
+          `Noted. Every rider must sign the GRIT waiver before riding, one form per person.${minorLine} Sign here before you arrive or at the arena:\n${waiverUrl()}\n\n` +
+          "Do you need shuttle pickup?\n\n1️⃣ Yes\n2️⃣ No",
+        buttons: [
+          { label: "Yes", value: "1" },
+          { label: "No", value: "2" },
+        ],
       };
     }
 

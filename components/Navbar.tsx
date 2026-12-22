@@ -9,6 +9,7 @@ const navLinks = [
   { href: '/events',       label: 'Events' },
   { href: '/gallery',      label: 'Gallery' },
   { href: '/#pricing',     label: 'Pricing' },
+  { href: '/waiver',       label: 'Waiver' },
   { href: '/#contact',     label: 'Contact' },
 ]
 

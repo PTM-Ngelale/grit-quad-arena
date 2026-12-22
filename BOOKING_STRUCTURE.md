@@ -63,7 +63,8 @@ This is the heart of the booking experience. It handles:
 - time slot
 - number of riders
 - rider age category
-- waiver acceptance
+- rider age category (all 18+, or includes an under-18)
+- a reminder linking to the waiver page
 - shuttle pickup option
 - notes
 
@@ -82,7 +83,7 @@ The form has some built-in business rules:
 - The 30-minute premium ride is not submitted through the form. It redirects the user to WhatsApp instead.
 - The selected duration can pre-fill the rider count for group bookings.
 - The form disables certain time slots if they are booked, in cooldown, or shuttle-only.
-- For minors, the form asks for extra consent details and requires a parent/guardian signature field.
+- The waiver is not part of booking. Each rider signs it separately on `/waiver` (see "Waivers" below).
 
 ---
 
@@ -201,8 +202,6 @@ When the form submits:
    - operating day
    - cooldown slot
    - shuttle-only slot
-   - waiver acceptance
-   - minor consent requirements
 5. It inserts the booking into Supabase if the database is configured
 6. It sends emails to the team and optionally to the customer
 
@@ -213,8 +212,6 @@ The API rejects a submission if:
 - required fields are missing
 - the selected slot is a cooldown slot
 - the selected slot is shuttle-only and the user did not request shuttle pickup
-- the waiver is not accepted
-- a minor booking is missing participant or guardian information
 
 ---
 
@@ -246,10 +243,7 @@ The booking insert includes these fields:
 - `shuttle_pickup`
 - `notes`
 - `age_category`
-- `waiver_accepted`
-- `participant_name`
-- `guardian_name`
-- `participant_age`
+- `waiver_accepted` (always false now: waivers live in the `waivers` table)
 
 The code expects a Supabase table named `bookings`.
 
@@ -272,7 +266,7 @@ This email includes:
 - selected time slot
 - ride duration
 - rider count
-- waiver information
+- the rider age category and a waiver reminder
 - shuttle information
 - notes
 
@@ -291,8 +285,7 @@ The booking structure is built around a few important operational rules:
 - Bookings are only accepted on Fridays, Saturdays, and Sundays.
 - Certain time slots are blocked for staff cooldown breaks.
 - Shuttle bookings have exclusive access to a specific afternoon window.
-- A booking requires waiver acceptance.
-- Minors require additional consent information.
+- A booking does not require a waiver. Every rider signs one on `/waiver`, before arriving or at the arena.
 - The system prevents double-booking of the same time slot.
 - The 30-minute premium ride is handled outside the standard form flow.
 
@@ -320,3 +313,14 @@ If you want to expand this system further, the natural next steps would be:
 - add payment and deposit handling for shuttle bookings
 - add calendar-based views for staff
 - add automated reminders for upcoming bookings
+
+---
+
+## Waivers
+
+Waivers are signed on their own page, `/waiver`, by anyone (booked or walk-in), one form per rider. A parent/guardian signs for riders under 18.
+
+- Wording: `lib/waiver.ts` (adult and under-18 texts, plus `WAIVER_VERSION`; bump it when the wording changes).
+- Page and form: `app/waiver/page.tsx`, `components/WaiverForm.tsx`. The signature is the signer's typed full legal name plus the "I have read and agree" box.
+- API: `POST /api/waiver` → `services/waiverService.ts`, which validates the form, saves it to the Supabase `waivers` table (`supabase/waivers.sql`), and emails it to gritarena@outlook.com via Resend. Each record stores the exact wording, version, time, IP and browser.
+- The booking form, booking confirmation email and WhatsApp chat all link to `/waiver`. Links use `SITE_URL` if set, otherwise Vercel's production domain.

@@ -9,8 +9,6 @@ import { EmailState } from "@/conversation/states/EmailState";
 import { DateState } from "@/conversation/states/DateState";
 import { TimeState } from "@/conversation/states/TimeState";
 import { AgeCategoryState } from "@/conversation/states/AgeCategoryState";
-import { MinorDetailsState } from "@/conversation/states/MinorDetailsState";
-import { WaiverState } from "@/conversation/states/WaiverState";
 import { ShuttleState } from "@/conversation/states/ShuttleState";
 import { NotesState } from "@/conversation/states/NotesState";
 import { ConfirmationState } from "@/conversation/states/ConfirmationState";
@@ -38,10 +36,6 @@ export class StateFactory {
         return new TimeState();
       case STATES.SELECT_AGE_CATEGORY:
         return new AgeCategoryState();
-      case STATES.ENTER_MINOR_DETAILS:
-        return new MinorDetailsState();
-      case STATES.WAIVER:
-        return new WaiverState();
       case STATES.SHUTTLE:
         return new ShuttleState();
       case STATES.NOTES:

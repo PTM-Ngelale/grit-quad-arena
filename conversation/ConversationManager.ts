@@ -2,6 +2,7 @@ import { STATES, type ConversationResult } from "@/conversation/types";
 import { StateFactory } from "@/conversation/StateFactory";
 import { whatsappSessionRepository } from "@/repositories/whatsappSessionRepository";
 import { bookingService } from "@/services/bookingService";
+import { waiverUrl } from "@/lib/waiver";
 import type { BookingInput } from "@/types/booking";
 
 export class ConversationManager {
@@ -68,8 +69,7 @@ export class ConversationManager {
         return {
           nextState: STATES.START,
           sessionData: {},
-          reply:
-            "Booking submitted successfully. We will confirm your slot shortly.",
+          reply: `Booking submitted successfully. We will confirm your slot shortly.\n\nReminder: every rider must sign the waiver before riding:\n${waiverUrl()}`,
         };
       }
 
@@ -128,8 +128,7 @@ export class ConversationManager {
       return {
         nextState: STATES.START,
         sessionData: {},
-        reply:
-          "Booking submitted successfully. We will confirm your slot shortly.",
+        reply: `Booking submitted successfully. We will confirm your slot shortly.\n\nReminder: every rider must sign the waiver before riding:\n${waiverUrl()}`,
       };
     }
 
