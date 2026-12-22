@@ -5,6 +5,7 @@ import {
   isCooldownSlot,
   isShuttleExclusiveSlot,
 } from "@/lib/timeSlots";
+import { waiverUrl } from "@/lib/waiver";
 import type {
   AgeCategory,
   BookingInput,
@@ -42,21 +43,16 @@ function buildNotificationEmail(data: Record<string, string>): string {
       ? `<tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Shuttle Pickup</td><td style="padding:8px 0;font-size:13px;">${SHUTTLE_LABELS[data.shuttlePickup] ?? data.shuttlePickup ?? "Requested (pickup TBC)"}</td></tr>`
       : "";
   const isMinor = data.ageCategory === "minor";
-  const waiverLine = isMinor
-    ? `<tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Waiver</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">✔ Accepted — Parent/Guardian Consent (Under 18)</td></tr>
-       <tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Participant</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">${data.participantName} (age ${data.participantAge})</td></tr>
-       <tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Parent/Guardian</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">${data.guardianName}</td></tr>`
-    : `<tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Waiver</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">✔ Accepted — Adult Waiver (18+)</td></tr>`;
+  const waiverLine = `<tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Ages</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">${isMinor ? "⚠ Includes a rider under 18" : "All riders 18+"}</td></tr>
+       <tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Waiver</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">Signed separately, one per rider (check waiver emails)</td></tr>`;
 
   return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#0D0D0D;font-family:Inter,Arial,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#0D0D0D;padding:40px 20px;"><tr><td align="center"><table width="560" cellpadding="0" cellspacing="0" style="background:#1A1A1A;border-top:3px solid #CC1111;"><tr><td style="padding:32px 40px 24px;"><p style="margin:0 0 4px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#CC1111;">New Booking Request</p><h1 style="margin:0;font-size:28px;color:#F2EDE6;font-weight:800;">${data.name}</h1><p style="margin:6px 0 0;font-size:14px;color:#6B6B6B;">${duration}</p></td></tr><tr><td style="padding:0 40px 32px;"><table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #2A2A2A;"><tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;width:140px;">Phone</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">${data.phone}</td></tr>${data.email ? `<tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Email</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">${data.email}</td></tr>` : ""}<tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;border-top:1px solid #2A2A2A;">Preferred Date</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;border-top:1px solid #2A2A2A;">${data.date}</td></tr><tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Time Slot</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">${data.timeSlot ? formatTimeSlot(data.timeSlot) : "—"}</td></tr><tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Duration</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">${duration}</td></tr><tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Riders</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">${data.riders}</td></tr>${waiverLine}${shuttleLine}${data.notes ? `<tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;border-top:1px solid #2A2A2A;vertical-align:top;">Notes</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;border-top:1px solid #2A2A2A;">${data.notes}</td></tr>` : ""}</table></td></tr><tr><td style="padding:0 40px 40px;"><a href="https://wa.me/${data.phone?.replace(/^0/, "234").replace(/\s/g, "")}" style="display:inline-block;background:#CC1111;color:#fff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 24px;">Reply on WhatsApp →</a></td></tr><tr><td style="padding:20px 40px;border-top:1px solid #2A2A2A;"><p style="margin:0;font-size:11px;color:#6B6B6B;">GRIT Quad Biking Arena · gritarena@outlook.com</p></td></tr></table></td></tr></table></body></html>`;
 }
 
 function buildConfirmationEmail(data: Record<string, string>): string {
   const duration = DURATION_LABELS[data.duration] ?? data.duration;
-  const waiverConfirmLine =
-    data.ageCategory === "minor"
-      ? `<tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Waiver</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">Signed — Parent/Guardian Consent (Under 18)</td></tr>`
-      : `<tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Waiver</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">Signed — Adult Waiver (18+)</td></tr>`;
+  const link = waiverUrl();
+  const waiverConfirmLine = `<tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;vertical-align:top;">Waiver</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">Every rider must sign before riding (a parent/guardian signs for under-18s). <a href="${link}" style="color:#CC1111;">Sign online now</a></td></tr>`;
 
   return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#0D0D0D;font-family:Inter,Arial,sans-serif;"><table width="100%" cellpadding="0" cellspacing="0" style="background:#0D0D0D;padding:40px 20px;"><tr><td align="center"><table width="560" cellpadding="0" cellspacing="0" style="background:#1A1A1A;border-top:3px solid #CC1111;"><tr><td style="padding:40px 40px 24px;text-align:center;"><p style="margin:0 0 8px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#CC1111;">Booking Received</p><h1 style="margin:0 0 8px;font-size:32px;color:#F2EDE6;font-weight:800;">We got you, ${data.name.split(" ")[0]}.</h1><p style="margin:0;font-size:14px;color:#6B6B6B;max-width:380px;margin:8px auto 0;">Your request has been received. We'll confirm your slot via WhatsApp or phone within 24 hours.</p></td></tr><tr><td style="padding:0 40px 32px;"><table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #2A2A2A;"><tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;width:140px;">Date Requested</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">${data.date}</td></tr><tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Time Slot</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">${data.timeSlot ? formatTimeSlot(data.timeSlot) : "—"}</td></tr><tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Duration</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">${duration}</td></tr><tr><td style="padding:8px 0;color:#6B6B6B;font-size:13px;">Riders</td><td style="padding:8px 0;font-size:13px;color:#F2EDE6;">${data.riders}</td></tr>${waiverConfirmLine}</table></td></tr><tr><td style="padding:0 40px 40px;text-align:center;"><p style="margin:0 0 20px;font-size:13px;color:#6B6B6B;">Questions? Reach us on WhatsApp:</p><a href="https://wa.me/+2348078591455" style="display:inline-block;background:#CC1111;color:#fff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 24px;">Chat on WhatsApp</a></td></tr><tr><td style="padding:20px 40px;border-top:1px solid #2A2A2A;text-align:center;"><p style="margin:0;font-size:11px;color:#6B6B6B;">GRIT Quad Biking Arena · Port Harcourt · Open Fri & Sat 10am–6pm</p></td></tr></table></td></tr></table></body></html>`;
 }
@@ -129,19 +125,6 @@ export class BookingService {
       errors.push("Invalid age category.");
     }
 
-    if (normalized.waiverAccepted !== true) {
-      errors.push("Waiver must be accepted before booking can be submitted.");
-    }
-
-    if (normalized.ageCategory === "minor") {
-      if (!normalized.participantName)
-        errors.push("Participant name is required for minor bookings.");
-      if (!normalized.guardianName)
-        errors.push("Guardian name is required for minor bookings.");
-      if (!normalized.participantAge)
-        errors.push("Participant age is required for minor bookings.");
-    }
-
     if (!isOperatingDay(normalized.date ?? "")) {
       errors.push("We operate on Fridays, Saturdays, and Sundays.");
     }
@@ -183,15 +166,8 @@ export class BookingService {
         shuttle_pickup: payload.shuttlePickup || null,
         notes: payload.notes || null,
         age_category: payload.ageCategory,
-        waiver_accepted: payload.waiverAccepted === true,
-        participant_name:
-          payload.ageCategory === "minor" ? payload.participantName : null,
-        guardian_name:
-          payload.ageCategory === "minor" ? payload.guardianName : null,
-        participant_age:
-          payload.ageCategory === "minor"
-            ? Number(payload.participantAge)
-            : null,
+        // Waivers are signed separately on /waiver, one per rider.
+        waiver_accepted: false,
       });
 
       if (insertError) {

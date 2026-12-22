@@ -33,13 +33,6 @@ const shuttleOptions = [
   { id: "trans-amadi", label: "Genesis — Trans Amadi (₦3,000 pp)" },
 ];
 
-const ADULT_WAIVER_TITLE = "QUAD BIKING WAIVER & INDEMNITY FORM (Adult 18+)";
-const ADULT_WAIVER_TEXT = `Participant Acknowledgement of Risk. I understand that quad biking is a medium-risk sport that involves physical exertion, uneven terrain, and possible collisions or falls. I accept that injury, property damage, or loss may occur as part of normal participation. I confirm that: I am 18 years or older and participating voluntarily. I am fit and healthy to ride. I will follow all safety instructions and wear the required protective gear. I understand that the organisers cannot be held responsible for injuries, accidents, or damages arising during the activity. I accept all risks and indemnify Grit quad biking arena, its owners, and staff against all claims, costs, or legal fees resulting from my participation.`;
-
-const MINOR_WAIVER_TITLE =
-  "GRIT QUAD BIKING WAIVER & PARENT/GUARDIAN CONSENT FORM (UNDER 18)";
-const MINOR_WAIVER_TEXT = `Acknowledgement of Risk (For Participants Under 18). I understand that quad biking is a medium-risk outdoor activity involving speed, uneven terrain, and the potential for injury or property damage. I agree to follow all safety instructions and wear protective equipment at all times. Parent/Guardian Consent. I, the undersigned parent/guardian of the participant named below: Confirm that I have read and understood the risks associated with quad biking. Consent to my child's participation at their own risk. Agree to release and indemnify Grit Quad Biking Arena, its staff, and owners from any liability, injury, damage, or costs that may arise from their participation. Accept full responsibility for their safety, conduct, and compliance with all rules during the activity.`;
-
 type Status = "idle" | "submitting" | "success" | "error";
 
 interface Props {
@@ -56,9 +49,16 @@ function SuccessCard({ name }: { name: string }) {
       <h3 className="font-display text-grit-white text-4xl leading-none mb-4">
         We got you, {name.split(" ")[0]}.
       </h3>
-      <p className="font-body text-grit-white/60 text-sm leading-relaxed max-w-sm mx-auto mb-8">
+      <p className="font-body text-grit-white/60 text-sm leading-relaxed max-w-sm mx-auto mb-4">
         Your booking request has been sent. We&apos;ll confirm your slot via
         WhatsApp or phone within 24 hours.
+      </p>
+      <p className="font-body text-grit-white/60 text-sm leading-relaxed max-w-sm mx-auto mb-8">
+        Every rider must sign the waiver before riding.{" "}
+        <a href="/waiver" className="text-grit-orange underline">
+          Sign it online now
+        </a>{" "}
+        to skip the queue on the day.
       </p>
       <a
         href="https://wa.me/+2348078591455"
@@ -88,26 +88,12 @@ export default function BookingForm({
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [riders, setRiders] = useState("");
   const [ageCategory, setAgeCategory] = useState<"" | "adult" | "minor">("");
-  const [waiverAccepted, setWaiverAccepted] = useState(false);
-  const [participantName, setParticipantName] = useState("");
-  const [guardianName, setGuardianName] = useState("");
-  const [participantAge, setParticipantAge] = useState("");
 
   useEffect(() => {
     if (selectedDuration) setDuration(selectedDuration);
   }, [selectedDuration]);
 
   const selectedGroupBooking = groupBookings.find((g) => g.id === duration);
-
-  const waiverComplete =
-    ageCategory === "adult"
-      ? waiverAccepted
-      : ageCategory === "minor"
-        ? waiverAccepted &&
-          !!participantName.trim() &&
-          !!guardianName.trim() &&
-          !!participantAge.trim()
-        : false;
 
   function isOperatingDay(value: string) {
     if (!value) return true;
@@ -171,25 +157,6 @@ export default function BookingForm({
     if (!data.ageCategory) {
       setErrorMsg(
         "Please select whether all riders are 18+ or a rider is under 18.",
-      );
-      setStatus("error");
-      return;
-    }
-
-    if (data.waiverAccepted !== "on") {
-      setErrorMsg("Please read and accept the waiver before submitting.");
-      setStatus("error");
-      return;
-    }
-
-    if (
-      data.ageCategory === "minor" &&
-      (!data.participantName?.trim() ||
-        !data.guardianName?.trim() ||
-        !data.participantAge?.trim())
-    ) {
-      setErrorMsg(
-        "Please complete the participant name, parent/guardian name, and age for the consent form.",
       );
       setStatus("error");
       return;
@@ -464,7 +431,7 @@ export default function BookingForm({
             )}
           </div>
 
-          {/* Waiver & Consent */}
+          {/* Rider ages + waiver reminder */}
           <div className="space-y-4">
             <div>
               <label className="font-body text-grit-sand text-xs tracking-widest uppercase block mb-2">
@@ -478,10 +445,7 @@ export default function BookingForm({
                     value="adult"
                     required
                     checked={ageCategory === "adult"}
-                    onChange={() => {
-                      setAgeCategory("adult");
-                      setWaiverAccepted(false);
-                    }}
+                    onChange={() => setAgeCategory("adult")}
                     disabled={isSubmitting}
                     className="mt-1 accent-grit-orange"
                   />
@@ -496,114 +460,33 @@ export default function BookingForm({
                     value="minor"
                     required
                     checked={ageCategory === "minor"}
-                    onChange={() => {
-                      setAgeCategory("minor");
-                      setWaiverAccepted(false);
-                    }}
+                    onChange={() => setAgeCategory("minor")}
                     disabled={isSubmitting}
                     className="mt-1 accent-grit-orange"
                   />
                   <span className="font-body text-grit-white/70 text-sm leading-relaxed">
-                    Includes a rider under 18 (parent/guardian consent required)
+                    Includes a rider under 18
                   </span>
                 </label>
               </div>
             </div>
 
-            {ageCategory && (
-              <>
-                <div>
-                  <p className="font-body text-grit-sand text-xs tracking-widest uppercase mb-2">
-                    {ageCategory === "adult"
-                      ? ADULT_WAIVER_TITLE
-                      : MINOR_WAIVER_TITLE}
-                  </p>
-                  <div className="border border-grit-orange/40 bg-grit-grey p-4 max-h-56 overflow-y-auto">
-                    <p className="font-body text-grit-white/70 text-sm leading-relaxed">
-                      {ageCategory === "adult"
-                        ? ADULT_WAIVER_TEXT
-                        : MINOR_WAIVER_TEXT}
-                    </p>
-                  </div>
-                </div>
-
-                {ageCategory === "minor" && (
-                  <div className="pl-7 space-y-4">
-                    <div>
-                      <label className="font-body text-grit-sand text-xs tracking-widest uppercase block mb-2">
-                        Participant Name{" "}
-                        <span className="text-grit-orange">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        name="participantName"
-                        required
-                        placeholder="Child's full name"
-                        value={participantName}
-                        onChange={(e) => setParticipantName(e.target.value)}
-                        disabled={isSubmitting}
-                        className="w-full bg-grit-grey border border-grit-grey/80 text-grit-white font-body text-sm px-4 py-3 outline-none focus:border-grit-orange transition-colors placeholder:text-grit-muted disabled:opacity-50"
-                      />
-                    </div>
-                    <div>
-                      <label className="font-body text-grit-sand text-xs tracking-widest uppercase block mb-2">
-                        Parent/Guardian Name (Signature){" "}
-                        <span className="text-grit-orange">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        name="guardianName"
-                        required
-                        placeholder="Type parent/guardian full legal name to sign"
-                        value={guardianName}
-                        onChange={(e) => setGuardianName(e.target.value)}
-                        disabled={isSubmitting}
-                        className="w-full bg-grit-grey border border-grit-grey/80 text-grit-white font-body text-sm px-4 py-3 outline-none focus:border-grit-orange transition-colors placeholder:text-grit-muted disabled:opacity-50"
-                      />
-                      <p className="font-body text-grit-muted text-xs mt-1">
-                        Typing your name here serves as your electronic
-                        signature on the consent form above.
-                      </p>
-                    </div>
-                    <div>
-                      <label className="font-body text-grit-sand text-xs tracking-widest uppercase block mb-2">
-                        Participant Age{" "}
-                        <span className="text-grit-orange">*</span>
-                      </label>
-                      <input
-                        type="number"
-                        name="participantAge"
-                        required
-                        min="1"
-                        max="17"
-                        placeholder="e.g. 15"
-                        value={participantAge}
-                        onChange={(e) => setParticipantAge(e.target.value)}
-                        disabled={isSubmitting}
-                        className="w-full bg-grit-grey border border-grit-grey/80 text-grit-white font-body text-sm px-4 py-3 outline-none focus:border-grit-orange transition-colors placeholder:text-grit-muted disabled:opacity-50"
-                      />
-                    </div>
-                  </div>
-                )}
-
-                <label className="flex items-start gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name="waiverAccepted"
-                    required
-                    checked={waiverAccepted}
-                    onChange={(e) => setWaiverAccepted(e.target.checked)}
-                    disabled={isSubmitting}
-                    className="mt-1 accent-grit-orange"
-                  />
-                  <span className="font-body text-grit-white/70 text-sm leading-relaxed">
-                    {ageCategory === "adult"
-                      ? 'I have read and agree to the Waiver & Indemnity Form above. Typing my full name in the "Full Name" field above and submitting this form serves as my electronic signature.'
-                      : 'I have read and agree to the Waiver & Parent/Guardian Consent Form above on behalf of the participant named above. Typing my name in the "Parent/Guardian Name" field above serves as my electronic signature.'}
-                  </span>
-                </label>
-              </>
-            )}
+            <div className="border border-grit-orange/40 bg-grit-grey p-4">
+              <p className="font-body text-grit-white/70 text-sm leading-relaxed">
+                Every rider must sign the GRIT waiver before riding: one form
+                per person, and a parent or guardian signs for anyone under 18.
+                You can{" "}
+                <a
+                  href="/waiver"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-grit-orange underline"
+                >
+                  sign it online now
+                </a>{" "}
+                or at the arena.
+              </p>
+            </div>
           </div>
 
           {/* Shuttle toggle */}
@@ -680,7 +563,7 @@ export default function BookingForm({
           {/* Submit */}
           <button
             type="submit"
-            disabled={isSubmitting || !waiverComplete}
+            disabled={isSubmitting || !ageCategory}
             className="grit-btn w-full font-body font-semibold text-sm py-4 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isSubmitting ? "Sending..." : "Submit Booking Request"}
