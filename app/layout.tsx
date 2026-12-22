@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Bebas_Neue, Inter } from 'next/font/google'
 import './globals.css'
+import ScrollToTop from '@/components/ScrollToTop'
 
 const bebasNeue = Bebas_Neue({
   weight: '400',
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${bebasNeue.variable} ${inter.variable}`}>
       <body className="bg-grit-black text-grit-white font-body antialiased">
         {children}
+        <ScrollToTop />
       </body>
     </html>
   )
