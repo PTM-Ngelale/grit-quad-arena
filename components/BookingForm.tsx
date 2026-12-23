@@ -127,7 +127,7 @@ export default function BookingForm({
     setDateError(
       isOperatingDay(value)
         ? ""
-        : "We operate on Fridays & Saturdays. Please pick one of those days.",
+        : "We operate Friday to Sunday. Please pick one of those days.",
     );
     fetchAvailability(value);
   }
@@ -164,7 +164,7 @@ export default function BookingForm({
 
     if (!isOperatingDay(data.date)) {
       setErrorMsg(
-        "We operate on Fridays and Saturdays. Please pick one of those days.",
+        "We operate Friday to Sunday. Please pick one of those days.",
       );
       setStatus("error");
       return;
@@ -344,7 +344,7 @@ export default function BookingForm({
               <p className="font-body text-red-400 text-xs mt-1">{dateError}</p>
             ) : (
               <p className="font-body text-grit-muted text-xs mt-1">
-                Fridays and Saturdays only
+                Friday to Sunday only
               </p>
             )}
           </div>

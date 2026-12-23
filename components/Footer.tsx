@@ -29,7 +29,7 @@ export default function Footer() {
               Port Harcourt&apos;s Premier Quad Biking Arena
             </p>
             <p className="font-body text-grit-muted text-xs">
-              Fri &amp; Sat · 10am – 6pm
+              Fri – Sun · 10am – 6pm
             </p>
           </div>
 

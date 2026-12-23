@@ -26,7 +26,7 @@ export default function About() {
                 <p className="font-body text-grit-white text-sm mt-1">Activities</p>
               </div>
               <div>
-                <p className="font-display text-grit-sand text-4xl md:text-5xl leading-none">Fri&nbsp;&amp;&nbsp;Sat</p>
+                <p className="font-display text-grit-sand text-4xl md:text-5xl leading-none">Fri&nbsp;–&nbsp;Sun</p>
                 <p className="font-body text-grit-white text-sm mt-1">Every Week</p>
               </div>
             </div>

@@ -163,7 +163,7 @@ export default function EventsPage() {
               },
               {
                 q: "What days are you open?",
-                a: "Fridays and Saturdays — 10:00am to 6:00pm.",
+                a: "Friday to Sunday, 10:00am to 6:00pm.",
               },
               {
                 q: "Do you cater for corporate events?",

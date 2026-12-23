@@ -94,7 +94,7 @@ export default function Contact() {
                 Opening Hours
               </p>
               <p className="font-body text-grit-white text-sm">
-                Fridays &amp; Saturdays
+                Friday to Sunday
               </p>
               <p className="font-body text-grit-muted text-sm">
                 10:00am – 6:00pm

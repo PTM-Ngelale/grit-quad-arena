@@ -321,7 +321,7 @@ export default function BookingPageContent() {
                   Opening Hours
                 </h3>
                 <p className="font-body text-grit-white text-sm font-semibold">
-                  Fri &amp; Sat
+                  Friday to Sunday
                 </p>
                 <p className="font-body text-grit-muted text-sm">
                   10:00am – 6:00pm

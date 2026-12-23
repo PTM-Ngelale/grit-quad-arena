@@ -27,7 +27,7 @@ export default function BookingCTA() {
         </div>
 
         <p className="font-body text-grit-white text-sm">
-          Open Fridays &amp; Saturdays · 10am – 6pm
+          Open Friday to Sunday · 10am – 6pm
         </p>
       </div>
     </section>
