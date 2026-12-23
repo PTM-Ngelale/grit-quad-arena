@@ -1,15 +1,10 @@
 'use client'
 import { useState } from 'react'
 import Image from 'next/image'
-import CountdownBanner from '@/components/CountdownBanner'
 
 const navLinks = [
-  { href: '/#about',       label: 'About' },
   { href: '/#experiences', label: 'Experiences' },
-  { href: '/events',       label: 'Events' },
-  { href: '/gallery',      label: 'Gallery' },
   { href: '/#pricing',     label: 'Pricing' },
-  { href: '/waiver',       label: 'Waiver' },
   { href: '/#contact',     label: 'Contact' },
 ]
 
@@ -18,9 +13,6 @@ export default function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-black">
-      {/* Countdown ribbon — renders only before event date */}
-      <CountdownBanner />
-
       {/* Main nav row */}
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
         {/* Logo */}

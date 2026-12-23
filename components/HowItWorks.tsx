@@ -26,7 +26,6 @@ export default function HowItWorks() {
     <section className="py-24 md:py-32 bg-grit-black">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-20">
-          <p className="font-body text-grit-sand text-xs tracking-widest uppercase mb-4">The Process</p>
           <h2 className="font-display text-grit-white text-5xl md:text-7xl leading-none">
             How It Works
           </h2>

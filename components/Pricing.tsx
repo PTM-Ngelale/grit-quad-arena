@@ -14,13 +14,13 @@ const archeryCompetition = [
     label: "Duel Mode",
     detail: "2 Players · 3 rounds each (9 arrows) · Winner Takes All",
     price: "₦7,000",
-    note: "Total",
+    note: "total",
   },
   {
     label: "Group Challenge",
     detail: "3–6 Players · 4 rounds each (12 arrows)",
     price: "₦5,000",
-    note: "Per Person",
+    note: "per person",
   },
 ];
 
@@ -46,13 +46,13 @@ const gelTeam = [
     label: "Half Bottle Match",
     detail: "1 mag each · Half bottle reload · Tactical team battle",
     price: "₦6,500",
-    note: "Per Person",
+    note: "per person",
   },
   {
     label: "Full Bottle Match",
     detail: "1 mag each · Full bottle reload · Tactical team battle",
     price: "₦8,500",
-    note: "Per Person",
+    note: "per person",
   },
 ];
 
@@ -128,17 +128,47 @@ const shuttlePickups = [
   { location: "Genesis — Trans Amadi", price: "₦3,000 pp" },
 ];
 
+type PriceItem = { label: string; detail: string; price: string; note?: string };
+
+function PriceList({ title, items }: { title: string; items: PriceItem[] }) {
+  return (
+    <div className="mb-10 last:mb-0">
+      <h4 className="font-body text-grit-sand text-sm font-semibold mb-2">{title}</h4>
+      <ul>
+        {items.map((item) => (
+          <li
+            key={item.label}
+            className="flex items-baseline justify-between gap-6 border-t border-grit-white/15 py-4"
+          >
+            <div>
+              <p className="font-display text-grit-white text-2xl leading-none mb-1.5">
+                {item.label}
+              </p>
+              <p className="font-body text-grit-muted text-sm">{item.detail}</p>
+            </div>
+            <p className="font-display text-grit-white text-2xl leading-none text-right whitespace-nowrap">
+              {item.price}
+              {item.note && (
+                <span className="block font-body text-grit-muted text-sm mt-1.5">
+                  {item.note}
+                </span>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function Pricing() {
   return (
     <section id="pricing" className="py-24 md:py-32 bg-grit-black">
       <div className="max-w-6xl mx-auto px-6">
         {/* Section header */}
         <div className="text-center mb-16">
-          <p className="font-body text-grit-sand text-xs tracking-widest uppercase mb-4">
-            Pricing
-          </p>
           <h2 className="font-display text-grit-white text-5xl md:text-7xl leading-none">
-            All Experiences
+            Prices
           </h2>
         </div>
 
@@ -152,7 +182,7 @@ export default function Pricing() {
               ride.dmToBook ? (
                 <a
                   key={ride.duration}
-                  href={`https://wa.me/+2348078591455?text=${encodeURIComponent(`Hi! I'd like to book the ${ride.duration} premium ride.`)}`}
+                  href={`https://wa.me/2348078591455?text=${encodeURIComponent(`Hi! I'd like to book the ${ride.duration} premium ride.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-reveal
@@ -180,7 +210,7 @@ export default function Pricing() {
                   }`}
                 >
                   {ride.featured && (
-                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 font-body text-xs font-bold text-grit-black bg-grit-orange px-3 py-1 whitespace-nowrap">
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 font-body text-xs font-bold text-grit-white bg-grit-orange px-3 py-1 whitespace-nowrap">
                       POPULAR
                     </span>
                   )}
@@ -219,25 +249,25 @@ export default function Pricing() {
                   </th>
                   <th className="font-body text-grit-muted text-xs tracking-widest uppercase text-center py-3 px-3">
                     3 Riders
-                    <span className="block text-grit-orange normal-case font-semibold mt-0.5">
+                    <span className="block text-grit-sand normal-case font-semibold mt-0.5">
                       Save 5%
                     </span>
                   </th>
                   <th className="font-body text-grit-muted text-xs tracking-widest uppercase text-center py-3 px-3">
                     4 Riders
-                    <span className="block text-grit-orange normal-case font-semibold mt-0.5">
+                    <span className="block text-grit-sand normal-case font-semibold mt-0.5">
                       Save 7.5%
                     </span>
                   </th>
                   <th className="font-body text-grit-muted text-xs tracking-widest uppercase text-center py-3 px-3">
                     5 Riders
-                    <span className="block text-grit-orange normal-case font-semibold mt-0.5">
+                    <span className="block text-grit-sand normal-case font-semibold mt-0.5">
                       Save 10%
                     </span>
                   </th>
                   <th className="font-body text-grit-muted text-xs tracking-widest uppercase text-center py-3 px-3">
                     6 Riders
-                    <span className="block text-grit-orange normal-case font-semibold mt-0.5">
+                    <span className="block text-grit-sand normal-case font-semibold mt-0.5">
                       Save 12.5%
                     </span>
                   </th>
@@ -265,141 +295,33 @@ export default function Pricing() {
               </tbody>
             </table>
           </div>
-          <p className="font-body text-grit-muted text-xs mt-4">
+          <p className="font-body text-grit-muted text-sm mt-4">
             Group rates apply to 3–6 riders booking the same duration.{" "}
             <strong className="text-grit-white/80">
               Note: the discount does not apply to a group of 2
             </strong>{" "}
             — pairs are charged at the solo per-rider rate.
           </p>
-          <p className="font-body text-grit-muted text-xs mt-1">
+          <p className="font-body text-grit-muted text-sm mt-1">
             30-minute group rates available on request — contact us for a quote.
           </p>
         </div>
 
-        {/* ── ARCHERY ARENA ─────────────────────────────────────── */}
-        <div className="mt-24">
-          <div className="mb-10">
-            <p className="font-body text-grit-sand text-xs tracking-widest uppercase mb-2">
-              Arena
-            </p>
-            <h3 className="font-display text-grit-white text-4xl md:text-5xl leading-none">
+        {/* ── Archery and gel blasters ──────────────────────────── */}
+        <div className="mt-24 grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div>
+            <h3 className="font-display text-grit-white text-4xl md:text-5xl leading-none mb-8">
               Archery
             </h3>
+            <PriceList title="Individual play" items={archeryIndividual} />
+            <PriceList title="Competition" items={archeryCompetition} />
           </div>
-
-          {/* Individual Play */}
-          <p className="font-body text-grit-muted text-xs tracking-widest uppercase mb-4">
-            Individual Play
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
-            {archeryIndividual.map((pkg) => (
-              <div
-                key={pkg.label}
-                data-reveal
-                className="opacity-0-init p-6 bg-grit-grey border border-grit-grey"
-              >
-                <p className="font-display text-grit-orange text-4xl leading-none mb-1">
-                  {pkg.label}
-                </p>
-                <p className="font-body text-grit-muted text-xs mb-3">
-                  {pkg.detail}
-                </p>
-                <p className="font-display text-grit-white text-2xl">
-                  {pkg.price}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Competition Mode */}
-          <p className="font-body text-grit-muted text-xs tracking-widest uppercase mb-4">
-            Competition Mode
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {archeryCompetition.map((pkg) => (
-              <div
-                key={pkg.label}
-                data-reveal
-                className="opacity-0-init p-6 bg-grit-grey border border-grit-grey"
-              >
-                <p className="font-display text-grit-orange text-3xl leading-none mb-1">
-                  {pkg.label}
-                </p>
-                <p className="font-body text-grit-muted text-xs mb-3">
-                  {pkg.detail}
-                </p>
-                <p className="font-display text-grit-white text-2xl">
-                  {pkg.price}{" "}
-                  <span className="font-body text-grit-muted text-xs">
-                    {pkg.note}
-                  </span>
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ── GEL BLASTER ARENA ──────────────────────────────────── */}
-        <div className="mt-24">
-          <div className="mb-10">
-            <p className="font-body text-grit-sand text-xs tracking-widest uppercase mb-2">
-              Arena
-            </p>
-            <h3 className="font-display text-grit-white text-4xl md:text-5xl leading-none">
+          <div>
+            <h3 className="font-display text-grit-white text-4xl md:text-5xl leading-none mb-8">
               Gel Blasters
             </h3>
-          </div>
-
-          {/* Individual Battles */}
-          <p className="font-body text-grit-muted text-xs tracking-widest uppercase mb-4">
-            Individual Battles
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-            {gelIndividual.map((pkg) => (
-              <div
-                key={pkg.label}
-                data-reveal
-                className="opacity-0-init p-6 bg-grit-grey border border-grit-grey"
-              >
-                <p className="font-display text-grit-orange text-3xl leading-none mb-1">
-                  {pkg.label}
-                </p>
-                <p className="font-body text-grit-muted text-xs mb-3">
-                  {pkg.detail}
-                </p>
-                <p className="font-display text-grit-white text-2xl">
-                  {pkg.price}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Team Packages */}
-          <p className="font-body text-grit-muted text-xs tracking-widest uppercase mb-4">
-            Team Packages
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {gelTeam.map((pkg) => (
-              <div
-                key={pkg.label}
-                data-reveal
-                className="opacity-0-init p-6 bg-grit-grey border border-grit-grey"
-              >
-                <p className="font-display text-grit-orange text-3xl leading-none mb-1">
-                  {pkg.label}
-                </p>
-                <p className="font-body text-grit-muted text-xs mb-3">
-                  {pkg.detail}
-                </p>
-                <p className="font-display text-grit-white text-2xl">
-                  {pkg.price}{" "}
-                  <span className="font-body text-grit-muted text-xs">
-                    {pkg.note}
-                  </span>
-                </p>
-              </div>
-            ))}
+            <PriceList title="Individual battles" items={gelIndividual} />
+            <PriceList title="Team packages" items={gelTeam} />
           </div>
         </div>
 
@@ -410,11 +332,8 @@ export default function Pricing() {
         >
           <div className="flex flex-col md:flex-row md:items-start gap-8">
             <div className="flex-1">
-              <p className="font-body text-grit-orange text-xs tracking-widest uppercase mb-2">
-                Shuttle Service
-              </p>
               <h3 className="font-display text-grit-white text-3xl leading-none mb-3">
-                We&apos;ll Pick You Up
+                Shuttle: we&apos;ll pick you up
               </h3>
               <p className="font-body text-grit-white/60 text-sm leading-relaxed mb-4">
                 Available for groups of{" "}
@@ -441,7 +360,7 @@ export default function Pricing() {
             </div>
             <div className="shrink-0">
               <a
-                href="https://wa.me/+2348078591455"
+                href="https://wa.me/2348078591455"
                 className="font-body font-semibold text-sm px-6 py-3 bg-grit-orange text-grit-white hover:bg-grit-orange/90 transition-colors inline-block"
               >
                 Request Shuttle{" "}
