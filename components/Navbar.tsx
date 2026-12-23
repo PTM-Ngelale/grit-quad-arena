@@ -5,6 +5,7 @@ import Image from 'next/image'
 const navLinks = [
   { href: '/#experiences', label: 'Experiences' },
   { href: '/#pricing',     label: 'Pricing' },
+  { href: '/waiver',       label: 'Waiver' },
   { href: '/#contact',     label: 'Contact' },
 ]
 
