@@ -19,7 +19,6 @@ export default function GalleryPage() {
       {/* Page header */}
       <section className="pt-40 pb-16 bg-grit-black border-b border-grit-grey">
         <div className="max-w-6xl mx-auto px-6">
-          <p className="font-body text-grit-sand text-xs tracking-widest uppercase mb-4">In the Arena</p>
           <h1 className="font-display text-grit-white text-6xl md:text-8xl leading-none mb-6">
             See the <span className="text-grit-orange">Action</span>
           </h1>
@@ -44,7 +43,6 @@ export default function GalleryPage() {
       <section className="py-16">
         <div className="max-w-6xl mx-auto px-6">
           <div className="border border-grit-grey p-10 text-center" data-reveal>
-            <p className="font-body text-grit-sand text-xs tracking-widest uppercase mb-4">Follow Us</p>
             <h2 className="font-display text-grit-white text-4xl md:text-5xl leading-none mb-4">
               More on Instagram
             </h2>

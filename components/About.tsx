@@ -7,17 +7,12 @@ export default function About() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           {/* Text */}
           <div data-reveal className="opacity-0-init">
-            <p className="font-body text-grit-sand text-xs tracking-widest uppercase mb-4">About GRIT</p>
             <h2 className="font-display text-grit-white text-5xl md:text-7xl leading-none mb-8">
               Port Harcourt&apos;s<br />Wildest Ride
             </h2>
-            <p className="font-body text-grit-white/70 text-base leading-relaxed mb-4">
-              GRIT Quad Biking Arena is Port Harcourt&apos;s premier outdoor adventure destination. Whether you&apos;re a first-timer
-              looking for a rush or a seasoned rider chasing the perfect track, GRIT delivers a raw, exhilarating experience
-              on real quad bikes across rugged terrain.
-            </p>
             <p className="font-body text-grit-white/70 text-base leading-relaxed mb-12">
-              We opened our doors to bring world-class off-road adventure to the Garden City — and we&apos;re just getting started.
+              Real quad bikes on a rugged dirt track. First-timers and confident riders are both welcome, and every ride
+              starts with a helmet and a safety briefing.
             </p>
 
             {/* Stats */}
@@ -31,7 +26,7 @@ export default function About() {
                 <p className="font-body text-grit-white text-sm mt-1">Activities</p>
               </div>
               <div>
-                <p className="font-display text-grit-sand text-4xl md:text-5xl leading-none">Fri&nbsp;&amp;&nbsp;Sat</p>
+                <p className="font-display text-grit-sand text-4xl md:text-5xl leading-none">Fri&nbsp;–&nbsp;Sun</p>
                 <p className="font-body text-grit-white text-sm mt-1">Every Week</p>
               </div>
             </div>

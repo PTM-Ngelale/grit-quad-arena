@@ -29,7 +29,7 @@ export default function Footer() {
               Port Harcourt&apos;s Premier Quad Biking Arena
             </p>
             <p className="font-body text-grit-muted text-xs">
-              Fri &amp; Sat · 10am – 6pm
+              Fri – Sun · 10am – 6pm
             </p>
           </div>
 
@@ -96,7 +96,7 @@ export default function Footer() {
               </a>
               {/* WhatsApp */}
               <a
-                href="https://wa.me/+2348078591455"
+                href="https://wa.me/2348078591455"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"

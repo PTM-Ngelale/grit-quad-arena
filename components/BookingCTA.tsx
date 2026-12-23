@@ -2,11 +2,11 @@ export default function BookingCTA() {
   return (
     <section className="py-24 md:py-32 bg-grit-orange">
       <div className="max-w-6xl mx-auto px-6 text-center">
-        <h2 className="font-display text-grit-black text-6xl md:text-8xl leading-none mb-6">
+        <h2 className="font-display text-grit-white text-6xl md:text-8xl leading-none mb-6">
           Ready to Ride?
         </h2>
-        <p className="font-body text-grit-black/70 text-lg mb-10">
-          Walk in or get in touch to book your slot.
+        <p className="font-body text-grit-white text-lg mb-10">
+          Book your slot online, or just walk in.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
@@ -14,16 +14,10 @@ export default function BookingCTA() {
             href="/booking"
             className="font-body font-semibold px-8 py-4 text-base bg-grit-black text-grit-white hover:bg-grit-grey transition-colors"
           >
-            Book Online
+            Book a Ride
           </a>
           <a
-            href="tel:+2348078591455"
-            className="font-body font-semibold px-8 py-4 text-base bg-grit-black text-grit-white hover:bg-grit-grey transition-colors"
-          >
-            Call Us
-          </a>
-          <a
-            href="https://wa.me/+2348078591455"
+            href="https://wa.me/2348078591455"
             target="_blank"
             rel="noopener noreferrer"
             className="font-body font-semibold px-8 py-4 text-base bg-grit-white text-grit-black hover:bg-grit-white/80 transition-colors"
@@ -32,8 +26,8 @@ export default function BookingCTA() {
           </a>
         </div>
 
-        <p className="font-body text-grit-black/60 text-sm">
-          Open Fridays &amp; Saturdays · 10am – 6pm
+        <p className="font-body text-grit-white text-sm">
+          Open Friday to Sunday · 10am – 6pm
         </p>
       </div>
     </section>

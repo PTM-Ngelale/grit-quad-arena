@@ -21,38 +21,38 @@ const imageItems = [
 
 const videoItems = [
   {
-    src:      '/videos/ride-drift.MOV',
+    src:      '/videos/ride-drift.mp4',
     poster:   '',
     alt:      'Rider drifting on the track at GRIT Quad Biking Arena',
     title:    'Ride & Drift',
     category: 'action',
   },
   {
-    src:      '/videos/track.MOV',
+    src:      '/videos/track.mp4',
     poster:   '',
     alt:      'Riders on the track at GRIT Quad Biking Arena',
     title:    'On the Track',
     category: 'action',
   },
   {
-    src:      '/videos/track-view.MOV',
+    src:      '/videos/track-view.mp4',
     poster:   '',
     alt:      'Track view at GRIT Quad Biking Arena',
     title:    'Track View',
     category: 'venue',
   },
   {
-    src:      '/videos/jell-blasting.MOV',
+    src:      '/videos/jell-blasting.mp4',
     poster:   '',
-    alt:      'Jell blasting activity at GRIT Arena',
-    title:    'Jell Blasting',
+    alt:      'Gel blasting activity at GRIT Arena',
+    title:    'Gel Blasting',
     category: 'activities',
   },
   {
-    src:      '/videos/jell-blasting-2.MOV',
+    src:      '/videos/jell-blasting-2.mp4',
     poster:   '',
-    alt:      'Jell blasting action at GRIT Arena',
-    title:    'Jell Blasting II',
+    alt:      'Gel blasting action at GRIT Arena',
+    title:    'Gel Blasting II',
     category: 'activities',
   },
 ]

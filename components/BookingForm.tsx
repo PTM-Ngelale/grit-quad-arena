@@ -61,7 +61,7 @@ function SuccessCard({ name }: { name: string }) {
         to skip the queue on the day.
       </p>
       <a
-        href="https://wa.me/+2348078591455"
+        href="https://wa.me/2348078591455"
         target="_blank"
         rel="noopener noreferrer"
         className="grit-btn font-body font-semibold text-sm px-8 py-4 inline-block"
@@ -127,7 +127,7 @@ export default function BookingForm({
     setDateError(
       isOperatingDay(value)
         ? ""
-        : "We operate on Fridays & Saturdays. Please pick one of those days.",
+        : "We operate Friday to Sunday. Please pick one of those days.",
     );
     fetchAvailability(value);
   }
@@ -164,7 +164,7 @@ export default function BookingForm({
 
     if (!isOperatingDay(data.date)) {
       setErrorMsg(
-        "We operate on Fridays and Saturdays. Please pick one of those days.",
+        "We operate Friday to Sunday. Please pick one of those days.",
       );
       setStatus("error");
       return;
@@ -316,7 +316,7 @@ export default function BookingForm({
             on WhatsApp to lock in your slot.
           </p>
           <a
-            href={`https://wa.me/+2348078591455?text=${encodeURIComponent("Hi! I'd like to book the 30 Minutes premium ride.")}`}
+            href={`https://wa.me/2348078591455?text=${encodeURIComponent("Hi! I'd like to book the 30 Minutes premium ride.")}`}
             target="_blank"
             rel="noopener noreferrer"
             className="grit-btn font-body font-semibold text-sm px-8 py-4 inline-block"
@@ -344,7 +344,7 @@ export default function BookingForm({
               <p className="font-body text-red-400 text-xs mt-1">{dateError}</p>
             ) : (
               <p className="font-body text-grit-muted text-xs mt-1">
-                Fridays and Saturdays only
+                Friday to Sunday only
               </p>
             )}
           </div>
@@ -547,7 +547,7 @@ export default function BookingForm({
             <textarea
               name="notes"
               rows={4}
-              placeholder="Any special requests, activities (archery, jell blasters), age of riders..."
+              placeholder="Any special requests, activities (archery, gel blasters), age of riders..."
               disabled={isSubmitting}
               className="w-full bg-grit-grey border border-grit-grey/80 text-grit-white font-body text-sm px-4 py-3 outline-none focus:border-grit-orange transition-colors placeholder:text-grit-muted resize-none disabled:opacity-50"
             />

@@ -15,7 +15,6 @@ export default function Gallery() {
     <section className="py-24 md:py-32 bg-grit-grey">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16">
-          <p className="font-body text-grit-sand text-xs tracking-widest uppercase mb-4">In the Arena</p>
           <h2 className="font-display text-grit-white text-5xl md:text-7xl leading-none mb-4">
             See the Action
           </h2>

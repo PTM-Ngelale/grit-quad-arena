@@ -3,9 +3,6 @@ export default function Contact() {
     <section id="contact" className="py-24 md:py-32 bg-grit-black">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16">
-          <p className="font-body text-grit-sand text-xs tracking-widest uppercase mb-4">
-            Find Us
-          </p>
           <h2 className="font-display text-grit-white text-5xl md:text-7xl leading-none">
             Get in Touch
           </h2>
@@ -97,46 +94,15 @@ export default function Contact() {
                 Opening Hours
               </p>
               <p className="font-body text-grit-white text-sm">
-                Fridays &amp; Saturdays
+                Friday to Sunday
               </p>
               <p className="font-body text-grit-muted text-sm">
                 10:00am – 6:00pm
               </p>
-              <p className="font-body text-grit-orange text-xs mt-1">
-                Sunday opening launched 19 July 2026
-              </p>
-            </div>
-
-            {/* Shuttle service */}
-            <div className="border-t border-grit-grey pt-8">
-              <p className="font-body text-grit-sand text-xs tracking-widest uppercase mb-3">
-                Shuttle Service
-              </p>
-              <p className="font-body text-grit-white/60 text-xs leading-relaxed mb-3">
-                Groups of 4+ · 24hrs notice · 30% deposit required
-              </p>
-              <div className="space-y-1">
-                <div className="flex justify-between items-center">
-                  <span className="font-body text-grit-white/70 text-xs">
-                    Genesis — Ada George
-                  </span>
-                  <span className="font-body text-grit-sand text-sm ml-4">
-                    ₦4,000 pp
-                  </span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="font-body text-grit-white/70 text-xs">
-                    Genesis — Trans Amadi
-                  </span>
-                  <span className="font-body text-grit-sand text-sm ml-4">
-                    ₦3,000 pp
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
 
-          {/* Map placeholder + WhatsApp CTA */}
+          {/* Map + WhatsApp CTA */}
           <div data-reveal className="opacity-0-init">
             <div className="h-72 overflow-hidden mb-6">
               <iframe
@@ -151,7 +117,7 @@ export default function Contact() {
               />
             </div>
             <a
-              href="https://wa.me/+2348078591455"
+              href="https://wa.me/2348078591455"
               target="_blank"
               rel="noopener noreferrer"
               className="grit-btn block text-center font-body font-semibold text-sm py-4"

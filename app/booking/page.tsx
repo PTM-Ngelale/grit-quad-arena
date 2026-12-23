@@ -8,7 +8,7 @@ import BookingPageContent from "@/components/BookingPageContent";
 export const metadata: Metadata = {
   title: "Book a Ride — GRIT Quad Biking Arena",
   description:
-    "Reserve your slot at GRIT Quad Biking Arena, Port Harcourt. Solo rides from ₦6,000. Group deals available. Open Fridays & Saturdays, 10am–6pm.",
+    "Reserve your slot at GRIT Quad Biking Arena, Port Harcourt. Solo rides from ₦6,000. Group deals available. Open Friday to Sunday, 10am–6pm.",
 };
 
 export default function BookingPage() {

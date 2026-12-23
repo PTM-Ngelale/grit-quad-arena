@@ -10,7 +10,7 @@ const config: Config = {
         'grit-sand':   '#C9A96E',
         'grit-white':  '#F2EDE6',
         'grit-grey':   '#1A1A1A',
-        'grit-muted':  '#6B6B6B',
+        'grit-muted':  '#A19B93',
       },
       fontFamily: {
         display: ['var(--font-display)', 'sans-serif'],
